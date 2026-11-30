@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "version": "2026.11.30-1",
+  "updated_at": "2026-11-30T00:00:00Z",
+  "default_model": "gemini",
+  "models": {
+    "claude": {
+      "name": "Claude",
+      "model": "claude",
+      "aliases": [
+        "claude-3",
+        "claude-3-opus",
+        "claude-3-sonnet"
+      ],
+      "alias_prefixes": [
+        "claude"
+      ],
+      "url": "https://claude.ai",
+      "selectors": {
+        "input": "[data-testid=\"chat-input\"], [aria-label=\"Write your prompt to Claude\"]",
+        "send_button": "button[data-testid=\"chat-input-send\"], button[aria-label=\"Send message\"]",
+        "stop_button": "button[data-testid=\"chat-input-stop\"], button[aria-label*=\"Stop\"]",
+        "message_frame": "[data-testid=\"assistant-message\"] .standard-markdown, [data-is-streaming=\"false\"] .font-claude-response",
+        "stream_frame": "[data-testid=\"assistant-message\"][data-is-streaming=\"true\"] .standard-markdown, [data-is-streaming=\"true\"] .font-claude-response"
+      },
+      "response_settings": {
+        "stability_ms": 800
+      }
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "model": "gpt",
+      "aliases": [
+        "gpt-4",
+        "gpt-4o",
+        "gpt-4.1",
+        "gpt-3.5-turbo",
+        "chatgpt",
+        "openai"
+      ],
+      "alias_prefixes": [
+        "gpt-"
+      ],
+      "url": "https://chatgpt.com",
+      "selectors": {
+        "input": "#prompt-textarea, div.ProseMirror[contenteditable=\"true\"]",
+        "send_button": "#composer-submit-button, button[type=\"submit\"]:has(path[d^=\"M9.33467 16.6663\"]), button[type=\"submit\"][class*=\"size-token-button-composer\"]",
+        "stop_button": "button[data-testid=\"stop-button\"], button:has(path[d^=\"M4.5 5.75\"]), button[aria-label=\"Stop\"]",
+        "message_frame": "[data-markdown-text-style=\"assistant-message\"], [data-message-author-role=\"assistant\"] .markdown:not(.markdown .markdown)"
+      },
+      "response_settings": {
+        "stability_ms": 800,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "gemini": {
+      "name": "Gemini",
+      "model": "gemini",
+      "alias_prefixes": [
+        "gemini"
+      ],
+      "url": "https://gemini.google.com/app",
+      "selectors": {
+        "input": "div.ql-editor[contenteditable=\"true\"], rich-textarea [contenteditable=\"true\"], div[contenteditable=\"true\"][role=\"textbox\"]",
+        "send_button": "button[aria-label=\"Gửi tin nhắn\"], button[aria-label=\"Send message\"], [data-test-id=\"send-button-container\"] button, button.send-button",
+        "stop_button": "button[aria-label*=\"Stop\"], button[aria-label*=\"Dừng\"], button.stop",
+        "message_frame": "model-response message-content"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "model": "deepseek",
+      "alias_prefixes": [
+        "deepseek"
+      ],
+      "url": "https://chat.deepseek.com",
+      "selectors": {
+        "input": "textarea[placeholder*=\"Message DeepSeek\"], textarea[name=\"search\"], textarea",
+        "send_button": "div.ds-button.ds-button--primary.ds-button--circle[role=\"button\"]:has(path[d^=\"M8.3125\"])",
+        "stop_button": "div.ds-button.ds-button--primary.ds-button--circle[role=\"button\"]:has(path[d^=\"M2 4.88\"])",
+        "message_frame": "div.ds-message .ds-markdown"
+      },
+      "response_settings": {
+        "stability_ms": 800,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "grok": {
+      "name": "Grok",
+      "model": "grok",
+      "alias_prefixes": [
+        "grok"
+      ],
+      "url": "https://grok.com",
+      "selectors": {
+        "input": "textarea",
+        "send_button": "button[type=\"submit\"]",
+        "stop_button": "button[data-testid=\"stop-button\"], button[aria-label*=\"Stop\"]",
+        "message_frame": "[data-turn=\"assistant\"] .markdown"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "copilot": {
+      "name": "Copilot",
+      "model": "copilot",
+      "aliases": [
+        "microsoft-copilot"
+      ],
+      "url": "https://copilot.microsoft.com",
+      "selectors": {
+        "input": "#userInput",
+        "send_button": "button[data-testid=\"submit-button\"]",
+        "stop_button": "button[data-testid=\"stop-button\"]",
+        "message_frame": "[data-testid=\"message-content\"]"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "kimi": {
+      "name": "Kimi",
+      "model": "kimi",
+      "aliases": [
+        "moonshot"
+      ],
+      "alias_prefixes": [
+        "kimi",
+        "moonshot"
+      ],
+      "url": "https://www.kimi.ai",
+      "selectors": {
+        "input": "div.chat-input-editor[contenteditable=\"true\"]",
+        "send_button": "div.send-button-container:not(.disabled)",
+        "stop_button": "div.send-button-container.stop, div.send-button-container.loading",
+        "message_frame": ".segment-assistant .markdown-container:not(.toolcall-flow .markdown-container)"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "qwen": {
+      "name": "Qwen",
+      "model": "qwen",
+      "alias_prefixes": [
+        "qwen"
+      ],
+      "url": "https://chat.qwen.ai",
+      "selectors": {
+        "input": "textarea.message-input-textarea",
+        "send_button": "button.send-button",
+        "stop_button": ".stop-button",
+        "message_frame": ".phase-answer .qwen-markdown, .response-message-content .qwen-markdown"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    },
+    "meta": {
+      "name": "Meta AI",
+      "model": "meta",
+      "aliases": [
+        "meta-ai",
+        "llama"
+      ],
+      "alias_prefixes": [
+        "llama"
+      ],
+      "url": "https://www.meta.ai",
+      "selectors": {
+        "input": "input[aria-label*=\"Meta AI\"], textarea[aria-label*=\"Meta AI\"], [contenteditable=\"true\"][role=\"textbox\"]",
+        "send_button": "button[aria-label=\"Send\"], button[aria-label=\"Gửi\"]",
+        "stop_button": "[data-testid=\"composer-stop-button\"], button[aria-label=\"Stop\"]",
+        "message_frame": "div.ur-markdown, [data-message-author-role=\"assistant\"], div[dir=\"auto\"][class*=\"markdown\"]"
+      },
+      "response_settings": {
+        "stability_ms": 1000,
+        "streaming_grace_ms": 2500
+      }
+    }
+  }
+}
